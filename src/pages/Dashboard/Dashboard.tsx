@@ -13,7 +13,6 @@ import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import { useState } from "react";
 
 import {
-  dashboardAssets,
   dashboardSoftware,
   dashboardClients,
 } from "../../data/dashboardData";
@@ -48,10 +47,10 @@ const Dashboard = () => {
     dashboardTickets,
     addTicket,
     nextTicketId,
+    dashboardAssets: assets,
+    addAsset,
   } = useAppContext();
 
-  const [assets, setAssets] =
-    useState<DashboardAsset[]>(dashboardAssets);
   const [clients, setClients] =
     useState<DashboardClient[]>(dashboardClients);
   const [software, setSoftware] =
@@ -148,25 +147,14 @@ const Dashboard = () => {
      );
    });
      const handleAddAsset = (
-        newAsset: Omit<DashboardAsset, "id">
-      ) => {
-        setAssets((prevAssets) => {
-          const nextId =
-            Math.max(0, ...prevAssets.map((asset) => asset.id)) + 1;
-
-          return [
-            ...prevAssets,
-            {
-              ...newAsset,
-              id: nextId,
-            },
-          ];
-        });
-
-        setIsAddAssetOpen(false);
-        setSuccessMessage(`${newAsset.assetName} added successfully!`);
-        setIsSuccessOpen(true);
-      };
+       newAsset: Omit<DashboardAsset, "id">
+     ) => {
+       addAsset(newAsset);
+ 
+       setIsAddAssetOpen(false);
+       setSuccessMessage(`${newAsset.assetName} added successfully!`);
+       setIsSuccessOpen(true);
+     };
       const handleAddClient = (
         newClient: Omit<DashboardClient, "id">
       ) => {

@@ -8,7 +8,9 @@ import {
 
 import {
   dashboardClients as initialClients,
+  dashboardAssets as initialAssets,
   type DashboardClient,
+  type DashboardAsset,
 } from "../data/dashboardData";
 
 // Ticket Interface
@@ -39,6 +41,19 @@ export interface TicketHistoryEntry {
   changedAt: string;
 }
 
+// Asset History Interface
+export interface AssetHistoryEntry {
+  id: number;
+  assetRecordId: number;
+  assetTag: string;
+  action: string;
+  field?: string;
+  oldValue?: string;
+  newValue?: string;
+  changedBy: string;
+  changedAt: string;
+}
+
 // Context Interface
 interface AppContextType {
   // Client Data
@@ -47,6 +62,14 @@ interface AppContextType {
   nextClientId: number;
   nextClientCode: string;
 
+  // Asset Data
+  dashboardAssets: DashboardAsset[];
+  addAsset: (asset: Omit<DashboardAsset, "id">) => void;
+  updateAsset: (id: number, updatedAsset: Partial<DashboardAsset>) => void;
+  deleteAsset: (id: number) => void;
+  nextAssetId: number;
+  // Asset History
+  assetHistory: AssetHistoryEntry[];
   // Ticket Data
   dashboardTickets: DashboardTicket[];
   addTicket: (ticket: Omit<DashboardTicket, "id">) => void;
@@ -173,6 +196,17 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider = ({ children }: { children: ReactNode }) => {
   const [dashboardTickets, setDashboardTickets] =
     useState<DashboardTicket[]>(initialTickets);
+    // Shared Asset Data
+    const [dashboardAssets, setDashboardAssets] =
+      useState<DashboardAsset[]>(initialAssets);
+
+    // Shared Asset History
+    const [assetHistory, setAssetHistory] = 
+      useState<AssetHistoryEntry[]>([]);
+
+    // Generate Next Asset ID
+    const nextAssetId =
+      Math.max(0, ...dashboardAssets.map((asset) => asset.id)) + 1;
     // Shared Ticket History
     const [ticketHistory, setTicketHistory] = useState<
       TicketHistoryEntry[]
@@ -211,6 +245,101 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       });
     };
 
+    // Add Asset + Record History
+    const addAsset = (newAsset: Omit<DashboardAsset, "id">) => {
+      const nextId =
+        Math.max(0, ...dashboardAssets.map((asset) => asset.id)) + 1;
+
+      const newAssetRecord: DashboardAsset = {
+        ...newAsset,
+        id: nextId,
+      };
+
+      setDashboardAssets((prevAssets) => [
+        ...prevAssets,
+        newAssetRecord,
+      ]);
+
+      setAssetHistory((prevHistory) => [
+        ...prevHistory,
+        {
+          id: Date.now(),
+          assetRecordId: nextId,
+          assetTag: newAsset.assetTag,
+          action: "Asset Created",
+          changedBy: "Admin",
+          changedAt: new Date().toISOString(),
+        },
+      ]);
+    };
+
+    // Update Asset + Record History
+    const updateAsset = (
+      id: number,
+      updatedAsset: Partial<DashboardAsset>
+    ) => {
+      const existingAsset = dashboardAssets.find(
+        (asset) => asset.id === id
+      );
+
+      if (!existingAsset) return;
+
+      const fieldsToTrack: {
+        key: keyof DashboardAsset;
+        label: string;
+      }[] = [
+        { key: "client", label: "Client ID" },
+        { key: "clientName", label: "Client Name" },
+        { key: "assignedTo", label: "Assigned To" },
+        { key: "status", label: "Asset Status" },
+        { key: "warrantyStartDate", label: "Warranty Start Date" },
+        { key: "warrantyExpiry", label: "Warranty Expiry" },
+        { key: "warrantyStatus", label: "Warranty Status" },
+        { key: "adpStatus", label: "ADP Status" },
+        { key: "adpExpiryDate", label: "ADP Expiry Date" },
+      ];
+
+      const changedFields = fieldsToTrack.filter(
+        ({ key }) =>
+          updatedAsset[key] !== undefined &&
+          updatedAsset[key] !== existingAsset[key]
+      );
+
+      setDashboardAssets((prevAssets) =>
+        prevAssets.map((asset) =>
+          asset.id === id
+            ? { ...asset, ...updatedAsset }
+            : asset
+        )
+      );
+
+      if (changedFields.length > 0) {
+        const changedAt = new Date().toISOString();
+
+        setAssetHistory((prevHistory) => [
+          ...prevHistory,
+          ...changedFields.map(({ key, label }, index) => ({
+            id: Date.now() + index,
+            assetRecordId: id,
+            assetTag: existingAsset.assetTag,
+            action: "Asset Updated",
+            field: label,
+            oldValue: String(existingAsset[key] ?? ""),
+            newValue: String(updatedAsset[key] ?? ""),
+            changedBy: "Admin",
+            changedAt,
+          })),
+        ]);
+      }
+    };
+
+    // Delete Asset
+    const deleteAsset = (id: number) => {
+      setDashboardAssets((prevAssets) =>
+        prevAssets.filter((asset) => asset.id !== id)
+      );
+    };
+
   // Generate Next Ticket Number
   const nextTicketId = `TKT-${String(
     Math.max(
@@ -221,33 +350,94 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     ) + 1
   ).padStart(4, "0")}`;
 
-  // Add Ticket
+  
+  // Add Ticket + Record History
   const addTicket = (newTicket: Omit<DashboardTicket, "id">) => {
-    setDashboardTickets((prevTickets) => {
-      const nextId =
-        Math.max(0, ...prevTickets.map((ticket) => ticket.id)) + 1;
+    const nextId =
+      Math.max(0, ...dashboardTickets.map((ticket) => ticket.id)) + 1;
 
-      return [
-        ...prevTickets,
-        {
-          ...newTicket,
-          id: nextId,
-        },
-      ];
-    });
+    const newTicketRecord: DashboardTicket = {
+      ...newTicket,
+      id: nextId,
+    };
+
+    setDashboardTickets((prevTickets) => [
+      ...prevTickets,
+      newTicketRecord,
+    ]);
+
+    setTicketHistory((prevHistory) => [
+      ...prevHistory,
+      {
+        id: Date.now(),
+        ticketRecordId: nextId,
+        ticketId: newTicket.ticketId,
+        action: "Ticket Created",
+        changedBy: "Admin",
+        changedAt: new Date().toISOString(),
+      },
+    ]);
   };
 
-  // Update Ticket
-  const updateTicket = (
-    id: number,
-    updatedTicket: Partial<DashboardTicket>
-  ) => {
-    setDashboardTickets((prevTickets) =>
-      prevTickets.map((ticket) =>
-        ticket.id === id ? { ...ticket, ...updatedTicket } : ticket
-      )
-    );
-  };
+
+  
+// Update Ticket + Record History
+const updateTicket = (
+  id: number,
+  updatedTicket: Partial<DashboardTicket>
+) => {
+  const existingTicket = dashboardTickets.find(
+    (ticket) => ticket.id === id
+  );
+
+  if (!existingTicket) return;
+
+  const fieldsToTrack: {
+    key: keyof DashboardTicket;
+    label: string;
+  }[] = [
+    { key: "subject", label: "Subject" },
+    { key: "description", label: "Description" },
+    { key: "category", label: "Category" },
+    { key: "priority", label: "Priority" },
+    { key: "status", label: "Status" },
+    { key: "assignedTo", label: "Assigned To" },
+  ];
+
+  const changedFields = fieldsToTrack.filter(
+    ({ key }) =>
+      updatedTicket[key] !== undefined &&
+      updatedTicket[key] !== existingTicket[key]
+  );
+
+  setDashboardTickets((prevTickets) =>
+    prevTickets.map((ticket) =>
+      ticket.id === id
+        ? { ...ticket, ...updatedTicket }
+        : ticket
+    )
+  );
+
+  if (changedFields.length > 0) {
+    const changedAt = new Date().toISOString();
+
+    setTicketHistory((prevHistory) => [
+      ...prevHistory,
+      ...changedFields.map(({ key, label }, index) => ({
+        id: Date.now() + index,
+        ticketRecordId: id,
+        ticketId: existingTicket.ticketId,
+        action: "Ticket Updated",
+        field: label,
+        oldValue: String(existingTicket[key]),
+        newValue: String(updatedTicket[key]),
+        changedBy: "Admin",
+        changedAt,
+      })),
+    ]);
+  }
+};
+
 
   // Delete Ticket
   const deleteTicket = (id: number) => {
@@ -259,6 +449,14 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   return (
     <AppContext.Provider
       value={{
+        // Asset Data
+        dashboardAssets,
+        addAsset,
+        updateAsset,
+        deleteAsset,
+        nextAssetId,
+        // Asset History
+        assetHistory,
         // Client Data
         dashboardClients,
         addClient,

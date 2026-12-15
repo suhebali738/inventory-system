@@ -1,5 +1,6 @@
 import Dashboard from "../pages/Dashboard/Dashboard";
 import Tickets from "../pages/Tickets/Tickets";
+import Assets from "../pages/Assets/Assets";
 import { Routes, Route } from "react-router-dom";
 
 
@@ -20,7 +21,7 @@ const AppRoutes = () => {
 
       <Route
         path="/assets"
-        element={<div>Assets</div>}
+        element={<Assets />}
       />
 
       <Route

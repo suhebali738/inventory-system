@@ -13,6 +13,10 @@ import {
   MenuItem,
 } from "@mui/material";
 
+import ViewTicketDialog from "../../components/tickets/ViewTicketDialog";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import TicketHistoryDialog from "../../components/tickets/TicketHistoryDialog";
+import HistoryIcon from "@mui/icons-material/History";
 import EditTicketDialog from "../../components/tickets/EditTicketDialog";
 import EditIcon from "@mui/icons-material/Edit";
 import AddTicketDialog from "../../components/tickets/AddTicketDialog";
@@ -55,6 +59,7 @@ const Tickets = () => {
   const {
     dashboardTickets,
     dashboardClients,
+    ticketHistory,
     addTicket,
     updateTicket,
     nextTicketId,
@@ -69,6 +74,9 @@ const Tickets = () => {
 
   const [selectedTicket, setSelectedTicket] =
     useState<DashboardTicket | null>(null);
+
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);  
+  const [isViewTicketOpen, setIsViewTicketOpen] = useState(false);
 
   const handleAddTicket = (
     newTicket: Omit<DashboardTicket, "id">
@@ -90,6 +98,11 @@ const Tickets = () => {
   const handleOpenEditTicket = (ticket: DashboardTicket) => {
     setSelectedTicket(ticket);
     setIsEditTicketOpen(true);
+  };
+
+  const handleOpenViewTicket = (ticket: DashboardTicket) => {
+    setSelectedTicket(ticket);
+    setIsViewTicketOpen(true);
   };
 
   const filteredTickets = dashboardTickets.filter((ticket) => {
@@ -265,7 +278,6 @@ const Tickets = () => {
                 <TableCell><strong>Ticket ID</strong></TableCell>
                 <TableCell><strong>Client</strong></TableCell>
                 <TableCell><strong>Subject</strong></TableCell>
-                <TableCell><strong>Category</strong></TableCell>
                 <TableCell><strong>Priority</strong></TableCell>
                 <TableCell><strong>Assigned To</strong></TableCell>
                 <TableCell><strong>Status</strong></TableCell>
@@ -281,7 +293,6 @@ const Tickets = () => {
                     <TableCell>{ticket.ticketId}</TableCell>
                     <TableCell>{ticket.clientName}</TableCell>
                     <TableCell>{ticket.subject}</TableCell>
-                    <TableCell>{ticket.category}</TableCell>
                     <TableCell>
                       <Chip
                         label={ticket.priority.toUpperCase()}
@@ -304,17 +315,17 @@ const Tickets = () => {
                       <Button
                         size="small"
                         variant="outlined"
-                        startIcon={<EditIcon />}
-                        onClick={() => handleOpenEditTicket(ticket)}
+                        startIcon={<VisibilityIcon />}
+                        onClick={() => handleOpenViewTicket(ticket)}
                       >
-                        Edit
+                        View
                       </Button>
                     </TableCell>
                   </TableRow>
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={9} align="center">
+                  <TableCell colSpan={8} align="center">
                     No tickets available.
                   </TableCell>
                 </TableRow>
@@ -339,6 +350,25 @@ const Tickets = () => {
           setSelectedTicket(null);
         }}
         onSave={handleEditTicket}
+      />
+      <ViewTicketDialog
+        open={isViewTicketOpen}
+        ticket={selectedTicket}
+        onClose={() => setIsViewTicketOpen(false)}
+        onViewHistory={() => setIsHistoryOpen(true)}
+        onEdit={() => {
+          setIsViewTicketOpen(false);
+          setIsEditTicketOpen(true);
+        }}
+      />
+
+      <TicketHistoryDialog
+        open={isHistoryOpen}
+        ticketId={selectedTicket?.ticketId || ""}
+        history={ticketHistory.filter(
+          (entry) => entry.ticketRecordId === selectedTicket?.id
+        )}
+        onClose={() => setIsHistoryOpen(false)}
       />
     </Box>
   );
