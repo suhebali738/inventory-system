@@ -3,6 +3,7 @@ import Dashboard from "../pages/Dashboard/Dashboard";
 import Tickets from "../pages/Tickets/Tickets";
 import Assets from "../pages/Assets/Assets";
 import Clients from "../pages/Clients/Clients";
+import Employees from "../pages/Employees/Employees";
 
 import { Routes, Route } from "react-router-dom";
 
@@ -13,7 +14,7 @@ const AppRoutes = () => {
 
       <Route path="/clients" element={<Clients />} />
 
-      <Route path="/employees" element={<div>Employees</div>} />
+      <Route path="/employees" element={<Employees />} />
 
       <Route path="/assets" element={<Assets />} />
 

@@ -9,8 +9,10 @@ import {
 import {
   dashboardClients as initialClients,
   dashboardAssets as initialAssets,
+  dashboardEmployees as initialEmployees,
   type DashboardClient,
   type DashboardAsset,
+  type DashboardEmployee,
 } from "../data/dashboardData";
 
 // Ticket Interface
@@ -66,6 +68,12 @@ interface AppContextType {
   deleteClient: (id: number) => void;
   nextClientId: number;
   nextClientCode: string;
+
+  // Employee Data
+  dashboardEmployees: DashboardEmployee[];
+  addEmployee: (employee: Omit<DashboardEmployee, "id">) => void;
+  nextEmployeeId: number;
+  nextEmployeeCode: string;
 
   // Asset Data
   dashboardAssets: DashboardAsset[];
@@ -219,6 +227,39 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     // Shared Client Data
     const [dashboardClients, setDashboardClients] =
       useState<DashboardClient[]>(initialClients);
+
+    // Shared Employee Data
+    const [dashboardEmployees, setDashboardEmployees] =
+      useState<DashboardEmployee[]>(initialEmployees);
+
+    // Generate Next Employee ID and Code
+    const nextEmployeeId =
+      Math.max(0, ...dashboardEmployees.map((employee) => employee.id)) + 1;
+    const nextEmployeeCode = `EMP-${String(
+      Math.max(
+        0,
+        ...dashboardEmployees.map(
+          (employee) =>
+            Number(employee.employeeCode.replace("EMP-", "")) || 0
+        )
+      ) + 1
+    ).padStart(4, "0")}`;
+
+    // Add Employee
+    const addEmployee = (newEmployee: Omit<DashboardEmployee, "id">) => {
+      setDashboardEmployees((previousEmployees) => {
+        const nextId =
+          Math.max(0, ...previousEmployees.map((employee) => employee.id)) + 1;
+
+        return [
+          ...previousEmployees,
+          {
+            ...newEmployee,
+            id: nextId,
+          },
+        ];
+      });
+    };
 
     // Generate Next Client ID
     const nextClientId =
@@ -508,6 +549,12 @@ const updateTicket = (
         deleteClient,
         nextClientId,
         nextClientCode,
+
+        // Employee Data
+        dashboardEmployees,
+        addEmployee,
+        nextEmployeeId,
+        nextEmployeeCode,
 
         // Ticket Data
         dashboardTickets,
