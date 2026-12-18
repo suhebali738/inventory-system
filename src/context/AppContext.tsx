@@ -59,6 +59,11 @@ interface AppContextType {
   // Client Data
   dashboardClients: DashboardClient[];
   addClient: (client: Omit<DashboardClient, "id">) => void;
+  updateClient: (
+    id: number,
+    updatedClient: Partial<DashboardClient>
+  ) => void;
+  deleteClient: (id: number) => void;
   nextClientId: number;
   nextClientCode: string;
 
@@ -245,6 +250,27 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       });
     };
 
+    // Update Client
+    const updateClient = (
+      id: number,
+      updatedClient: Partial<DashboardClient>
+    ) => {
+      setDashboardClients((prevClients) =>
+        prevClients.map((client) =>
+          client.id === id
+            ? { ...client, ...updatedClient }
+            : client
+        )
+      );
+    };
+
+    // Delete Client
+    const deleteClient = (id: number) => {
+      setDashboardClients((prevClients) =>
+        prevClients.filter((client) => client.id !== id)
+      );
+    };
+
     // Add Asset + Record History
     const addAsset = (newAsset: Omit<DashboardAsset, "id">) => {
       const nextId =
@@ -333,11 +359,29 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       }
     };
 
-    // Delete Asset
+    // Delete Asset + Record History
     const deleteAsset = (id: number) => {
+      const existingAsset = dashboardAssets.find(
+        (asset) => asset.id === id
+      );
+
+      if (!existingAsset) return;
+
       setDashboardAssets((prevAssets) =>
         prevAssets.filter((asset) => asset.id !== id)
       );
+
+      setAssetHistory((prevHistory) => [
+        ...prevHistory,
+        {
+          id: Date.now(),
+          assetRecordId: id,
+          assetTag: existingAsset.assetTag,
+          action: "Asset Deleted",
+          changedBy: "Admin",
+          changedAt: new Date().toISOString(),
+        },
+      ]);
     };
 
   // Generate Next Ticket Number
@@ -460,6 +504,8 @@ const updateTicket = (
         // Client Data
         dashboardClients,
         addClient,
+        updateClient,
+        deleteClient,
         nextClientId,
         nextClientCode,
 

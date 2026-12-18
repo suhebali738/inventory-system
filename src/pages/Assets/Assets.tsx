@@ -150,13 +150,15 @@ const Assets = () => {
     <Box>
       {/* Page Header */}
       <Box
-        mb={3}
-        display="flex"
-        justifyContent="space-between"
-        alignItems="center"
-        flexWrap="wrap"
-        gap={2}
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          width: "100%",
+          mb: 0.5,
+        }}
       >
+        {/* Left Side - Heading */}
         <Box>
           <Typography variant="h4" fontWeight={700}>
             Asset Management
@@ -167,11 +169,12 @@ const Assets = () => {
           </Typography>
         </Box>
 
-        {/* Add New Asset Button */}
+        {/* Right Side - Add New Asset Button */}
         <Button
           variant="contained"
           startIcon={<AddIcon />}
           onClick={() => setAddDialogOpen(true)}
+          sx={{ whiteSpace: "nowrap" }}
         >
           Add New Asset
         </Button>
@@ -283,11 +286,9 @@ const Assets = () => {
                 <TableCell><strong>Asset Name</strong></TableCell>
                 <TableCell><strong>Serial Number</strong></TableCell>
                 <TableCell><strong>Client</strong></TableCell>
-                <TableCell><strong>Asset Type</strong></TableCell>
                 <TableCell><strong>Assigned To</strong></TableCell>
                 <TableCell><strong>Status</strong></TableCell>
                 <TableCell><strong>Warranty</strong></TableCell>
-                <TableCell><strong>ADP</strong></TableCell>
                 <TableCell align="center"><strong>Actions</strong></TableCell>
               </TableRow>
             </TableHead>
@@ -297,14 +298,12 @@ const Assets = () => {
                 filteredAssets.map((asset) => (
                   <TableRow key={asset.id} hover>
                     <TableCell>{asset.assetTag}</TableCell>
-                    <TableCell>{asset.assetName}</TableCell>
-                    <TableCell>{asset.serialNumber || "-"}</TableCell>
-                    <TableCell>{asset.clientName}</TableCell>
 
-                    <TableCell>
-                      {asset.assetType.charAt(0).toUpperCase() +
-                        asset.assetType.slice(1).toLowerCase()}
-                    </TableCell>
+                    <TableCell>{asset.assetName}</TableCell>
+
+                    <TableCell>{asset.serialNumber || "-"}</TableCell>
+
+                    <TableCell>{asset.clientName}</TableCell>
 
                     <TableCell>{asset.assignedTo || "-"}</TableCell>
 
@@ -324,15 +323,6 @@ const Assets = () => {
                       />
                     </TableCell>
 
-                    <TableCell>
-                      <Chip
-                        label={formatStatus(asset.adpStatus)}
-                        color={getStatusColor(asset.adpStatus)}
-                        size="small"
-                      />
-                    </TableCell>
-
-                    {/* Only View Button in Actions */}
                     <TableCell align="center">
                       <Button
                         size="small"
@@ -350,7 +340,7 @@ const Assets = () => {
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={10} align="center">
+                  <TableCell colSpan={8} align="center">
                     No assets available.
                   </TableCell>
                 </TableRow>
@@ -389,7 +379,6 @@ const Assets = () => {
         }}
         onViewHistory={(asset) => {
           setSelectedAsset(asset);
-          setDetailsDialogOpen(false);
           setHistoryDialogOpen(true);
         }}
       />
