@@ -72,7 +72,7 @@ const RecentAssetsTable = ({
         }}
       >
         <Box>
-          <Typography variant="h6" fontWeight={600}>
+          <Typography variant="h6" sx={{ fontWeight: 600 }}>
             Recent Assets
           </Typography>
 
@@ -132,7 +132,7 @@ const RecentAssetsTable = ({
               >
                 {/* Asset Name */}
                 <TableCell>
-                  <Typography fontWeight={500}>
+                  <Typography sx={{ fontWeight: 500 }}>
                     {asset.assetName}
                   </Typography>
                 </TableCell>

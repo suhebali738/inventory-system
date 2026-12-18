@@ -47,12 +47,6 @@ const initialForm = {
   quantity: "1",
 };
 
-const clients = [
-  { id: "abc", name: "ABC Pvt Ltd" },
-  { id: "xyz", name: "XYZ Ltd" },
-  { id: "pqr", name: "PQR Solutions" },
-];
-
 const categories = [
   "Productivity",
   "Accounting",
@@ -237,7 +231,7 @@ const AddSoftwareDialog = ({
       fullWidth
       maxWidth="md"
     >
-      <DialogTitle fontWeight={700}>
+      <DialogTitle sx={{ fontWeight: 700 }}>
         Add New Software
       </DialogTitle>
 
@@ -263,7 +257,7 @@ const AddSoftwareDialog = ({
           {/* Software Information */}
 
           <Box sx={{ gridColumn: "1 / -1" }}>
-            <Typography variant="subtitle1" fontWeight={700}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Software Information
             </Typography>
             <Divider sx={{ mt: 1 }} />
@@ -273,7 +267,7 @@ const AddSoftwareDialog = ({
             label="Software ID"
             fullWidth
             value={nextSoftwareId}
-            InputProps={{ readOnly: true }}
+            slotProps={{ input: { readOnly: true } }}
           />
 
           <TextField
@@ -355,7 +349,7 @@ const AddSoftwareDialog = ({
           {/* License Information */}
 
           <Box sx={{ gridColumn: "1 / -1", mt: 1 }}>
-            <Typography variant="subtitle1" fontWeight={700}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               License Information
             </Typography>
             <Divider sx={{ mt: 1 }} />
@@ -421,7 +415,7 @@ const AddSoftwareDialog = ({
           {/* Purchase Information */}
 
           <Box sx={{ gridColumn: "1 / -1", mt: 1 }}>
-            <Typography variant="subtitle1" fontWeight={700}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Purchase Information
             </Typography>
             <Divider sx={{ mt: 1 }} />

@@ -33,16 +33,18 @@ const DeleteAssetDialog = ({
       maxWidth="xs"
       fullWidth
     >
-      <DialogTitle fontWeight={700}>
+      <DialogTitle sx={{ fontWeight: 700 }}>
         Delete Asset
       </DialogTitle>
 
       <DialogContent>
         <Box
-          display="flex"
-          alignItems="center"
-          gap={2}
-          mb={2}
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 2,
+            mb: 2,
+          }}
         >
           <WarningAmberIcon
             color="error"
@@ -65,7 +67,7 @@ const DeleteAssetDialog = ({
         <Typography
           variant="body2"
           color="error"
-          mt={2}
+          sx={{ mt: 2 }}
         >
           This action cannot be undone.
         </Typography>

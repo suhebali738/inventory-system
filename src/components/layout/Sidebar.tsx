@@ -150,9 +150,13 @@ const Sidebar = () => {
 
             <ListItemText
               primary={item.title}
-              primaryTypographyProps={{
-                fontSize: 14,
-                fontWeight: 500,
+              slotProps={{
+                primary: {
+                  sx: {
+                    fontSize: 14,
+                    fontWeight: 500,
+                  },
+                },
               }}
             />
           </ListItemButton>

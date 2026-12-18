@@ -91,7 +91,7 @@ const AddClientDialog = ({
       fullWidth
       maxWidth="md"
     >
-      <DialogTitle fontWeight={600}>
+      <DialogTitle sx={{ fontWeight: 600 }}>
         Add New Client
       </DialogTitle>
 

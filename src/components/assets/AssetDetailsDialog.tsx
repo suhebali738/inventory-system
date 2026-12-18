@@ -83,12 +83,12 @@ const AssetDetailsDialog = ({
     label: string;
     value?: string | number;
   }) => (
-    <Box mb={2}>
+    <Box sx={{ mb: 2 }}>
       <Typography variant="caption" color="text.secondary">
         {label}
       </Typography>
 
-      <Typography variant="body1" fontWeight={600}>
+      <Typography variant="body1" sx={{ fontWeight: 600 }}>
         {value || "Not Available"}
       </Typography>
     </Box>
@@ -96,13 +96,13 @@ const AssetDetailsDialog = ({
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle fontWeight={700}>
+      <DialogTitle sx={{ fontWeight: 700 }}>
         Asset Details - {asset.assetTag}
       </DialogTitle>
 
       <DialogContent dividers>
         {/* Asset Identification */}
-        <Typography variant="h6" fontWeight={700} mb={2}>
+        <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
           Asset Identification
         </Typography>
 
@@ -151,7 +151,7 @@ const AssetDetailsDialog = ({
         <Divider sx={{ my: 2 }} />
 
         {/* Client Information */}
-        <Typography variant="h6" fontWeight={700} mb={2}>
+        <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
           Client & Assignment Information
         </Typography>
 
@@ -172,7 +172,7 @@ const AssetDetailsDialog = ({
         <Divider sx={{ my: 2 }} />
 
         {/* Purchase Information */}
-        <Typography variant="h6" fontWeight={700} mb={2}>
+        <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
           Purchase Information
         </Typography>
 
@@ -188,7 +188,7 @@ const AssetDetailsDialog = ({
         <Divider sx={{ my: 2 }} />
 
         {/* Warranty Information */}
-        <Typography variant="h6" fontWeight={700} mb={2}>
+        <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
           Warranty Information
         </Typography>
 
@@ -225,7 +225,7 @@ const AssetDetailsDialog = ({
         <Divider sx={{ my: 2 }} />
 
         {/* ADP Information */}
-        <Typography variant="h6" fontWeight={700} mb={2}>
+        <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
           Accidental Damage Protection (ADP)
         </Typography>
 
@@ -268,7 +268,7 @@ const AssetDetailsDialog = ({
           View History
         </Button>
 
-        <Box display="flex" gap={1}>
+        <Box sx={{ display: "flex", gap: 1 }}>
           <Button onClick={onClose} color="inherit">
             Close
           </Button>

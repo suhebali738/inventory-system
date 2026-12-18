@@ -61,7 +61,7 @@ const Header = () => {
           <Box>
             <Typography
               variant="body2"
-              fontWeight={600}
+              sx={{ fontWeight: 600 }}
             >
               Admin User
             </Typography>

@@ -100,7 +100,7 @@ const Clients = () => {
     <Box>
       {/* Page Heading */}
       <Box sx={{ mb: 1 }}>
-        <Typography variant="h4" fontWeight="bold">
+        <Typography variant="h4" sx={{ fontWeight: "bold" }}>
           Client Management
         </Typography>
 
@@ -252,7 +252,7 @@ const Clients = () => {
                     <TableCell>{client.clientCode}</TableCell>
 
                     <TableCell>
-                      <Typography fontWeight="medium">
+                      <Typography sx={{ fontWeight: "medium" }}>
                         {client.clientName}
                       </Typography>
                     </TableCell>
@@ -284,7 +284,7 @@ const Clients = () => {
               ) : (
                 <TableRow>
                   <TableCell colSpan={8} align="center">
-                    <Typography color="text.secondary" py={2}>
+                    <Typography color="text.secondary" sx={{ py: 2 }}>
                       No clients found.
                     </Typography>
                   </TableCell>
