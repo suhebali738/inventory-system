@@ -61,9 +61,11 @@ const DashboardFilters = ({
           sm: "row",
         }}
         spacing={2}
-        alignItems={{
-          xs: "stretch",
-          sm: "center",
+        sx={{
+          alignItems: {
+            xs: "stretch",
+            sm: "center",
+          },
         }}
       >
         {/* Client */}

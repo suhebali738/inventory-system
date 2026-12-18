@@ -257,7 +257,7 @@ const AddAssetDialog = ({
       fullWidth
       maxWidth="md"
     >
-      <DialogTitle fontWeight={700}>
+      <DialogTitle sx={{ fontWeight: 700 }}>
         Add New Asset
       </DialogTitle>
 
@@ -283,7 +283,7 @@ const AddAssetDialog = ({
           {/* Asset Information */}
 
           <Box sx={{ gridColumn: "1 / -1" }}>
-            <Typography variant="subtitle1" fontWeight={700}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Asset Information
             </Typography>
             <Divider sx={{ mt: 1 }} />
@@ -304,7 +304,9 @@ const AddAssetDialog = ({
             label="Asset Tag"
             fullWidth
             value={form.assetTag}
-            InputProps={{ readOnly: true }}
+            slotProps={{
+              input: { readOnly: true },
+            }}
           />
 
           <TextField
@@ -400,7 +402,7 @@ const AddAssetDialog = ({
           {/* Purchase Information */}
 
           <Box sx={{ gridColumn: "1 / -1", mt: 1 }}>
-            <Typography variant="subtitle1" fontWeight={700}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Purchase Information
             </Typography>
             <Divider sx={{ mt: 1 }} />
@@ -423,7 +425,7 @@ const AddAssetDialog = ({
           {/* Warranty Information */}
 
           <Box sx={{ gridColumn: "1 / -1", mt: 1 }}>
-            <Typography variant="subtitle1" fontWeight={700}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Warranty Information
             </Typography>
             <Divider sx={{ mt: 1 }} />
@@ -466,7 +468,7 @@ const AddAssetDialog = ({
           {/* ADP Information */}
 
           <Box sx={{ gridColumn: "1 / -1", mt: 1 }}>
-            <Typography variant="subtitle1" fontWeight={700}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Accidental Damage Protection (ADP)
             </Typography>
             <Divider sx={{ mt: 1 }} />

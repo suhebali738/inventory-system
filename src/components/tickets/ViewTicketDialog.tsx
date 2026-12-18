@@ -45,7 +45,7 @@ const ViewTicketDialog = ({
       <Typography
         variant="caption"
         color="text.secondary"
-        fontWeight={600}
+        sx={{ fontWeight: 600 }}
       >
         {label}
       </Typography>
@@ -94,7 +94,7 @@ const ViewTicketDialog = ({
             <Typography
               variant="caption"
               color="text.secondary"
-              fontWeight={600}
+              sx={{ fontWeight: 600 }}
             >
               Priority
             </Typography>
@@ -119,7 +119,7 @@ const ViewTicketDialog = ({
             <Typography
               variant="caption"
               color="text.secondary"
-              fontWeight={600}
+              sx={{ fontWeight: 600 }}
             >
               Status
             </Typography>
@@ -150,7 +150,7 @@ const ViewTicketDialog = ({
             <Typography
               variant="caption"
               color="text.secondary"
-              fontWeight={600}
+              sx={{ fontWeight: 600 }}
             >
               Description
             </Typography>

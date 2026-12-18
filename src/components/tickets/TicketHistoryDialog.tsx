@@ -89,7 +89,7 @@ const TicketHistoryDialog = ({
 
                 {entry.field && (
                   <>
-                    <Typography fontWeight={600} variant="body2">
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
                       {entry.field}
                     </Typography>
 
@@ -118,7 +118,7 @@ const TicketHistoryDialog = ({
             ))}
           </Box>
         ) : (
-          <Typography color="text.secondary" textAlign="center" py={4}>
+          <Typography color="text.secondary" sx={{ textAlign: "center", py: 4 }}>
             No ticket history available.
           </Typography>
         )}

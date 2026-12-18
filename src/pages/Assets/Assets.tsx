@@ -160,7 +160,7 @@ const Assets = () => {
       >
         {/* Left Side - Heading */}
         <Box>
-          <Typography variant="h4" fontWeight={700}>
+          <Typography variant="h4" sx={{ fontWeight: 700 }}>
             Asset Management
           </Typography>
 

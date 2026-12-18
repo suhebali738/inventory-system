@@ -16,9 +16,7 @@ import {
 import ViewTicketDialog from "../../components/tickets/ViewTicketDialog";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import TicketHistoryDialog from "../../components/tickets/TicketHistoryDialog";
-import HistoryIcon from "@mui/icons-material/History";
 import EditTicketDialog from "../../components/tickets/EditTicketDialog";
-import EditIcon from "@mui/icons-material/Edit";
 import AddTicketDialog from "../../components/tickets/AddTicketDialog";
 import type { DashboardTicket } from "../../context/AppContext";
 import { useAppContext } from "../../context/AppContext";
@@ -95,11 +93,6 @@ const Tickets = () => {
     setSelectedTicket(null);
   };
 
-  const handleOpenEditTicket = (ticket: DashboardTicket) => {
-    setSelectedTicket(ticket);
-    setIsEditTicketOpen(true);
-  };
-
   const handleOpenViewTicket = (ticket: DashboardTicket) => {
     setSelectedTicket(ticket);
     setIsViewTicketOpen(true);
@@ -144,8 +137,8 @@ const Tickets = () => {
     <Box>
       {/* Page Header */}
       <Box
-        mb={3}
         sx={{
+          mb: 3,
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
@@ -154,7 +147,7 @@ const Tickets = () => {
         }}
       >
         <Box>
-          <Typography variant="h4" fontWeight={700}>
+          <Typography variant="h4" sx={{ fontWeight: 700 }}>
             Tickets Management
           </Typography>
 

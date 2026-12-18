@@ -98,7 +98,7 @@ const EditAssetDialog = ({
           {/* Asset Information */}
 
           <Box sx={{ gridColumn: "1 / -1" }}>
-            <Typography variant="subtitle1" fontWeight={700}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Asset Information
             </Typography>
             <Divider sx={{ mt: 1 }} />
@@ -123,42 +123,42 @@ const EditAssetDialog = ({
             label="Client ID"
             fullWidth
             value={formData.client ?? ""}
-            InputProps={{ readOnly: true }}
+            slotProps={{ input: { readOnly: true } }}
           />
 
           <TextField
             label="Asset Name"
             fullWidth
             value={formData.assetName ?? ""}
-            InputProps={{ readOnly: true }}
+            slotProps={{ input: { readOnly: true } }}
           />
 
           <TextField
             label="Asset Tag"
             fullWidth
             value={formData.assetTag ?? ""}
-            InputProps={{ readOnly: true }}
+            slotProps={{ input: { readOnly: true } }}
           />
 
           <TextField
             label="Manufacturer"
             fullWidth
             value={formData.manufacturer ?? ""}
-            InputProps={{ readOnly: true }}
+            slotProps={{ input: { readOnly: true } }}
           />
 
           <TextField
             label="Serial Number"
             fullWidth
             value={formData.serialNumber ?? ""}
-            InputProps={{ readOnly: true }}
+            slotProps={{ input: { readOnly: true } }}
           />
 
           <TextField
             label="Asset Type"
             fullWidth
             value={formData.assetType ?? ""}
-            InputProps={{ readOnly: true }}
+            slotProps={{ input: { readOnly: true } }}
           />
 
           <TextField
@@ -186,7 +186,7 @@ const EditAssetDialog = ({
           {/* Purchase Information */}
 
           <Box sx={{ gridColumn: "1 / -1", mt: 1 }}>
-            <Typography variant="subtitle1" fontWeight={700}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Purchase Information
             </Typography>
             <Divider sx={{ mt: 1 }} />
@@ -197,8 +197,8 @@ const EditAssetDialog = ({
             type="date"
             fullWidth
             value={formData.purchaseDate ?? ""}
-            InputProps={{ readOnly: true }}
             slotProps={{
+              input: { readOnly: true },
               inputLabel: { shrink: true },
             }}
           />
@@ -206,7 +206,7 @@ const EditAssetDialog = ({
           {/* Warranty Information */}
 
           <Box sx={{ gridColumn: "1 / -1", mt: 1 }}>
-            <Typography variant="subtitle1" fontWeight={700}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Warranty Information
             </Typography>
             <Divider sx={{ mt: 1 }} />
@@ -263,7 +263,7 @@ const EditAssetDialog = ({
           {/* ADP Information */}
 
           <Box sx={{ gridColumn: "1 / -1", mt: 1 }}>
-            <Typography variant="subtitle1" fontWeight={700}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Accidental Damage Protection (ADP)
             </Typography>
             <Divider sx={{ mt: 1 }} />

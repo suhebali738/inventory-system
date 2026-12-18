@@ -97,7 +97,7 @@ const LicenseExpiryTable = ({
         }}
       >
         <Box>
-          <Typography variant="h6" fontWeight={600}>
+          <Typography variant="h6" sx={{ fontWeight: 600 }}>
             License Expiry
           </Typography>
 
@@ -139,7 +139,7 @@ const LicenseExpiryTable = ({
                 return (
                   <TableRow key={license.id} hover>
                     <TableCell>
-                      <Typography fontWeight={500}>
+                      <Typography sx={{ fontWeight: 500 }}>
                         {license.softwareName}
                       </Typography>
                     </TableCell>
@@ -156,7 +156,7 @@ const LicenseExpiryTable = ({
 
                     <TableCell>
                       <Typography
-                        fontWeight={600}
+                        sx={{ fontWeight: 600 }}
                         color={
                           daysLeft < 0
                             ? "error.main"
