@@ -61,6 +61,7 @@ const Tickets = () => {
     addTicket,
     updateTicket,
     nextTicketId,
+    can,
   } = useAppContext();
   const [searchTerm, setSearchTerm] = useState("");
   const [clientFilter, setClientFilter] = useState("all");
@@ -156,13 +157,15 @@ const Tickets = () => {
           </Typography>
         </Box>
 
-        <Button
-          variant="contained"
-          startIcon={<AddIcon />}
-          onClick={() => setIsAddTicketOpen(true)}
-        >
-          Create Ticket
-        </Button>
+        {can("tickets:create") && (
+          <Button
+            variant="contained"
+            startIcon={<AddIcon />}
+            onClick={() => setIsAddTicketOpen(true)}
+          >
+            Create Ticket
+          </Button>
+        )}
       </Box>
       {/* Search and Filters */}
       <Paper elevation={1} sx={{ p: 2, mb: 3, borderRadius: 2 }}>
@@ -328,25 +331,30 @@ const Tickets = () => {
         </TableContainer>
       </Paper>
       {/* Create Ticket Dialog */}
-      <AddTicketDialog
-        open={isAddTicketOpen}
-        onClose={() => setIsAddTicketOpen(false)}
-        onSave={handleAddTicket}
-        clients={dashboardClients}
-        nextTicketId={nextTicketId}
-      />
-      <EditTicketDialog
-        open={isEditTicketOpen}
-        ticket={selectedTicket}
-        onClose={() => {
-          setIsEditTicketOpen(false);
-          setSelectedTicket(null);
-        }}
-        onSave={handleEditTicket}
-      />
+      {can("tickets:create") && (
+        <AddTicketDialog
+          open={isAddTicketOpen}
+          onClose={() => setIsAddTicketOpen(false)}
+          onSave={handleAddTicket}
+          clients={dashboardClients}
+          nextTicketId={nextTicketId}
+        />
+      )}
+      {can("tickets:update") && (
+        <EditTicketDialog
+          open={isEditTicketOpen}
+          ticket={selectedTicket}
+          onClose={() => {
+            setIsEditTicketOpen(false);
+            setSelectedTicket(null);
+          }}
+          onSave={handleEditTicket}
+        />
+      )}
       <ViewTicketDialog
         open={isViewTicketOpen}
         ticket={selectedTicket}
+        canEdit={can("tickets:update")}
         onClose={() => setIsViewTicketOpen(false)}
         onViewHistory={() => setIsHistoryOpen(true)}
         onEdit={() => {

@@ -21,6 +21,7 @@ interface AssetDetailsDialogProps {
   onClose: () => void;
   onEdit: (asset: DashboardAsset) => void;
   onViewHistory: (asset: DashboardAsset) => void;
+  canEdit?: boolean;
 }
 
 const formatStatus = (status?: string) => {
@@ -73,6 +74,7 @@ const AssetDetailsDialog = ({
   onClose,
   onEdit,
   onViewHistory,
+  canEdit = true,
 }: AssetDetailsDialogProps) => {
   if (!asset) return null;
 
@@ -273,12 +275,14 @@ const AssetDetailsDialog = ({
             Close
           </Button>
 
-          <Button
-            variant="contained"
-            onClick={() => onEdit(asset)}
-          >
-            Edit
-          </Button>
+          {canEdit && (
+            <Button
+              variant="contained"
+              onClick={() => onEdit(asset)}
+            >
+              Edit
+            </Button>
+          )}
         </Box>
       </DialogActions>
     </Dialog>

@@ -9,6 +9,9 @@ import GroupsIcon from "@mui/icons-material/Groups";
 import Inventory2Icon from "@mui/icons-material/Inventory2";
 import AssessmentIcon from "@mui/icons-material/Assessment";
 
+import { useAppContext } from "../../context/AppContext";
+import type { Permission } from "../../auth/rbac";
+
 import {
   Box,
   Button,
@@ -20,6 +23,7 @@ interface QuickAction {
   label: string;
   icon: ReactNode;
   onClick: () => void;
+  permission: Permission;
 }
 
 interface QuickActionsProps {
@@ -35,26 +39,32 @@ const QuickActions = ({
   onAddSoftware,
   onCreateTicket,
 }: QuickActionsProps) => {
+  const { can } = useAppContext();
+
   const actions: QuickAction[] = [
     {
       label: "Add Asset",
       icon: <AddIcon />,
       onClick: onAddAsset,
+      permission: "assets:manage",
     },
     {
       label: "Add Client",
       icon: <GroupsIcon />,
       onClick: onAddClient,
+      permission: "clients:manage",
     },
     {
       label: "Add Software",
       icon: <AppsIcon />,
       onClick: onAddSoftware,
+      permission: "software:manage",
     },
     {
       label: "Create Ticket",
       icon: <ConfirmationNumberIcon />,
       onClick: onCreateTicket,
+      permission: "tickets:create",
     },
     {
       label: "Assign Asset",
@@ -62,6 +72,7 @@ const QuickActions = ({
       onClick: () => {
         console.log("Assign Asset clicked");
       },
+      permission: "assets:manage",
     },
     {
       label: "Asset Register",
@@ -69,6 +80,7 @@ const QuickActions = ({
       onClick: () => {
         console.log("Asset Register clicked");
       },
+      permission: "assets:view",
     },
     {
       label: "Reports",
@@ -76,6 +88,7 @@ const QuickActions = ({
       onClick: () => {
         console.log("Reports clicked");
       },
+      permission: "reports:view",
     },
   ];
 
@@ -111,7 +124,7 @@ const QuickActions = ({
           gap: 1.5,
         }}
       >
-        {actions.map((action) => (
+        {actions.filter((action) => can(action.permission)).map((action) => (
           <Button
             key={action.label}
             variant="outlined"

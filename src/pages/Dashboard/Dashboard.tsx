@@ -13,13 +13,11 @@ import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import { useState } from "react";
 
 import {
-  dashboardSoftware,
   dashboardClients,
 } from "../../data/dashboardData";
 
 import type {
   DashboardAsset,
-  DashboardSoftware,
   DashboardClient,
 } from "../../data/dashboardData";
 
@@ -49,12 +47,14 @@ const Dashboard = () => {
     nextTicketId,
     dashboardAssets: assets,
     addAsset,
+    dashboardSoftware: software,
+    addSoftware,
+    nextSoftwareId,
+    can,
   } = useAppContext();
 
   const [clients, setClients] =
     useState<DashboardClient[]>(dashboardClients);
-  const [software, setSoftware] =
-    useState<DashboardSoftware[]>(dashboardSoftware);
 
   const [isAddSoftwareOpen, setIsAddSoftwareOpen] =
     useState(false);
@@ -110,7 +110,7 @@ const Dashboard = () => {
     // Client Filter
      const matchesClient =
        filters.client === "all" ||
-       asset.client === filters.client;
+       asset.clientName === filters.client;
 
     // Asset Type Filter
      const matchesAssetType =
@@ -181,20 +181,9 @@ const Dashboard = () => {
       };
 
       const handleAddSoftware = (
-        newSoftware: Omit<DashboardSoftware, "id">
+        newSoftware: Parameters<typeof addSoftware>[0]
       ) => {
-        setSoftware((prevSoftware) => {
-          const nextId =
-            Math.max(0, ...prevSoftware.map((item) => item.id)) + 1;
-
-          return [
-            ...prevSoftware,
-            {
-              ...newSoftware,
-              id: nextId,
-            },
-          ];
-        });
+        addSoftware(newSoftware);
 
         setIsAddSoftwareOpen(false);
 
@@ -234,6 +223,7 @@ const Dashboard = () => {
         <DashboardFilters
           filters={filters}
           onChange={setFilters}
+          clients={clients}
         />
 
         <Typography
@@ -324,54 +314,60 @@ const Dashboard = () => {
           </Grid>
         </Box>
       </Box>
-      <AddAssetDialog
-        open={isAddAssetOpen}
-        onClose={() => setIsAddAssetOpen(false)}
-        onSave={handleAddAsset}
-        existingAssets={assets}
-        clients={clients}
-        nextAssetTag={`AST-${String(
-          Math.max(
-            0,
-            ...assets.map((asset) =>
-              Number(asset.assetTag.replace("AST-", ""))
-            )
-          ) + 1
-        ).padStart(4, "0")}`}
-      />
-      <AddClientDialog
-        open={isAddClientOpen}
-        onClose={() => setIsAddClientOpen(false)}
-        onSave={handleAddClient}
-        nextClientId={
-          Math.max(0, ...clients.map((client) => client.id)) + 1
-        }
-        nextClientCode={`CLI-${String(
-          Math.max(
-            0,
-            ...clients.map((client) =>
-              Number(client.clientCode.replace("CLI-", ""))
-            )
-          ) + 1
-        ).padStart(4, "0")}`}
-      /> 
-      <AddSoftwareDialog
-        open={isAddSoftwareOpen}
-        onClose={() => setIsAddSoftwareOpen(false)}
-        onSave={handleAddSoftware}
-        nextSoftwareId={
-          Math.max(0, ...software.map((item) => item.id)) + 1
-        }
-        clients={clients}
-        existingSoftware={software}
-      />
-      <AddTicketDialog
-        open={isAddTicketOpen}
-        onClose={() => setIsAddTicketOpen(false)}
-        onSave={handleAddTicket}
-        clients={clients}
-        nextTicketId={nextTicketId}
-      />
+      {can("assets:manage") && (
+        <AddAssetDialog
+          open={isAddAssetOpen}
+          onClose={() => setIsAddAssetOpen(false)}
+          onSave={handleAddAsset}
+          existingAssets={assets}
+          clients={clients}
+          nextAssetTag={`AST-${String(
+            Math.max(
+              0,
+              ...assets.map((asset) =>
+                Number(asset.assetTag.replace("AST-", ""))
+              )
+            ) + 1
+          ).padStart(4, "0")}`}
+        />
+      )}
+      {can("clients:manage") && (
+        <AddClientDialog
+          open={isAddClientOpen}
+          onClose={() => setIsAddClientOpen(false)}
+          onSave={handleAddClient}
+          nextClientId={
+            Math.max(0, ...clients.map((client) => client.id)) + 1
+          }
+          nextClientCode={`CLI-${String(
+            Math.max(
+              0,
+              ...clients.map((client) =>
+                Number(client.clientCode.replace("CLI-", ""))
+              )
+            ) + 1
+          ).padStart(4, "0")}`}
+        />
+      )}
+      {can("software:manage") && (
+        <AddSoftwareDialog
+          open={isAddSoftwareOpen}
+          onClose={() => setIsAddSoftwareOpen(false)}
+          onSave={handleAddSoftware}
+          nextSoftwareId={nextSoftwareId}
+          clients={clients}
+          existingSoftware={software}
+        />
+      )}
+      {can("tickets:create") && (
+        <AddTicketDialog
+          open={isAddTicketOpen}
+          onClose={() => setIsAddTicketOpen(false)}
+          onSave={handleAddTicket}
+          clients={clients}
+          nextTicketId={nextTicketId}
+        />
+      )}
       <Snackbar
         open={isSuccessOpen}
         autoHideDuration={4000}

@@ -12,7 +12,7 @@ import {
   Typography,
 } from "@mui/material";
 
-import { dashboardSoftware } from "../../data/dashboardData";
+import { useAppContext } from "../../context/AppContext";
 
 const getDaysLeft = (expiryDate: string) => {
   const today = new Date();
@@ -65,11 +65,13 @@ interface LicenseExpiryTableProps {
 const LicenseExpiryTable = ({
   client,
 }: LicenseExpiryTableProps) => {
+  const { dashboardSoftware } = useAppContext();
   const licenseData = dashboardSoftware
     .filter(
       (software) =>
         software.licenseType !== "Free" &&
-        (client === "all" || software.client === client)
+        Boolean(software.expiryDate) &&
+        (client === "all" || software.clientName === client)
     )
     .sort(
       (a, b) =>

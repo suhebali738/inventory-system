@@ -28,6 +28,7 @@ interface AddSoftwareDialogProps {
   onSave: (software: Omit<DashboardSoftware, "id">) => void;
   nextSoftwareId: number;
   existingSoftware: DashboardSoftware[];
+  title?: string;
   clients: {
     id: number;
     clientName: string;
@@ -72,6 +73,7 @@ const AddSoftwareDialog = ({
   onSave,
   nextSoftwareId,
   existingSoftware,
+  title = "Add New Software",
   clients,
 }: AddSoftwareDialogProps) => {
   const [form, setForm] = useState(initialForm);
@@ -232,7 +234,7 @@ const AddSoftwareDialog = ({
       maxWidth="md"
     >
       <DialogTitle sx={{ fontWeight: 700 }}>
-        Add New Software
+        {title}
       </DialogTitle>
 
       <DialogContent>

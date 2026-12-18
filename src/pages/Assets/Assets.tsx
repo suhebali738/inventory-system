@@ -67,6 +67,7 @@ const Assets = () => {
     addAsset,
     updateAsset,
     assetHistory,
+    can,
   } = useAppContext();
 
   const [selectedAsset, setSelectedAsset] = useState<DashboardAsset | null>(null);
@@ -170,14 +171,16 @@ const Assets = () => {
         </Box>
 
         {/* Right Side - Add New Asset Button */}
-        <Button
-          variant="contained"
-          startIcon={<AddIcon />}
-          onClick={() => setAddDialogOpen(true)}
-          sx={{ whiteSpace: "nowrap" }}
-        >
-          Add New Asset
-        </Button>
+        {can("assets:manage") && (
+          <Button
+            variant="contained"
+            startIcon={<AddIcon />}
+            onClick={() => setAddDialogOpen(true)}
+            sx={{ whiteSpace: "nowrap" }}
+          >
+            Add New Asset
+          </Button>
+        )}
       </Box>
 
       {/* Search and Filters */}
@@ -351,24 +354,27 @@ const Assets = () => {
       </Paper>
 
       {/* Add Asset Dialog */}
-      <AddAssetDialog
-        open={addDialogOpen}
-        nextAssetTag={nextAssetTag}
-        existingAssets={dashboardAssets}
-        clients={dashboardClients}
-        onSave={(newAsset) => {
-          addAsset(newAsset);
-          setAddDialogOpen(false);
-        }}
-        onClose={() => {
-          setAddDialogOpen(false);
-        }}
-      />
+      {can("assets:manage") && (
+        <AddAssetDialog
+          open={addDialogOpen}
+          nextAssetTag={nextAssetTag}
+          existingAssets={dashboardAssets}
+          clients={dashboardClients}
+          onSave={(newAsset) => {
+            addAsset(newAsset);
+            setAddDialogOpen(false);
+          }}
+          onClose={() => {
+            setAddDialogOpen(false);
+          }}
+        />
+      )}
 
       {/* Asset Details Dialog */}
       <AssetDetailsDialog
         open={detailsDialogOpen}
         asset={selectedAsset}
+        canEdit={can("assets:manage")}
         onClose={() => {
           setDetailsDialogOpen(false);
         }}
@@ -384,18 +390,20 @@ const Assets = () => {
       />
 
       {/* Edit Asset Dialog */}
-      <EditAssetDialog
-        open={editDialogOpen}
-        asset={selectedAsset}
-        clients={dashboardClients}
-        onSave={(id, updatedAsset) => {
-          updateAsset(id, updatedAsset);
-        }}
-        onClose={() => {
-          setEditDialogOpen(false);
-          setSelectedAsset(null);
-        }}
-      />
+      {can("assets:manage") && (
+        <EditAssetDialog
+          open={editDialogOpen}
+          asset={selectedAsset}
+          clients={dashboardClients}
+          onSave={(id, updatedAsset) => {
+            updateAsset(id, updatedAsset);
+          }}
+          onClose={() => {
+            setEditDialogOpen(false);
+            setSelectedAsset(null);
+          }}
+        />
+      )}
 
       {/* Asset History Dialog */}
       <AssetHistoryDialog
