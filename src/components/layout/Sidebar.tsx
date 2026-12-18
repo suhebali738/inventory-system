@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 
 import { useNavigate, useLocation } from "react-router-dom";
+import type { ReactNode } from "react";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import BusinessIcon from "@mui/icons-material/Business";
 import DevicesIcon from "@mui/icons-material/Devices";
@@ -20,65 +21,86 @@ import PeopleIcon from "@mui/icons-material/People";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import AssessmentIcon from "@mui/icons-material/Assessment";
 import SettingsIcon from "@mui/icons-material/Settings";
+import { useAppContext } from "../../context/AppContext";
+import type { Permission } from "../../auth/rbac";
 
 const drawerWidth = 250;
 
-const menuItems = [
+const menuItems: {
+  title: string;
+  icon: ReactNode;
+  path: string;
+  permission: Permission;
+}[] = [
   {
     title: "Dashboard",
     icon: <DashboardIcon />,
     path: "/",
+    permission: "dashboard:view",
   },
   {
     title: "Clients",
     icon: <BusinessIcon />,
     path: "/clients",
+    permission: "clients:view",
   },
   {
     title: "Employees",
     icon: <PeopleIcon />,
     path: "/employees",
+    permission: "employees:view",
   },
   {
     title: "Assets",
     icon: <DevicesIcon />,
     path: "/assets",
+    permission: "assets:view",
   },
   {
     title: "Hardware",
     icon: <InventoryIcon />,
     path: "/hardware",
+    permission: "hardware:view",
   },
   {
     title: "Software",
     icon: <AppsIcon />,
     path: "/software",
+    permission: "software:view",
   },
   {
     title: "Licenses",
     icon: <KeyIcon />,
     path: "/licenses",
+    permission: "licenses:view",
   },
   {
     title: "Tickets",
     icon: <ConfirmationNumberIcon />,
     path: "/tickets",
+    permission: "tickets:view",
   },
   {
     title: "Reports",
     icon: <AssessmentIcon />,
     path: "/reports",
+    permission: "reports:view",
   },
   {
     title: "Settings",
     icon: <SettingsIcon />,
     path: "/settings",
+    permission: "settings:view",
   },
 ];
 
 const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { can } = useAppContext();
+  const visibleMenuItems = menuItems.filter((item) =>
+    can(item.permission)
+  );
 
   return (
     <Drawer
@@ -116,7 +138,7 @@ const Sidebar = () => {
       <Divider />
 
       <List sx={{ px: 1.5, py: 2 }}>
-        {menuItems.map((item) => (
+        {visibleMenuItems.map((item) => (
           <ListItemButton
           key={item.title}
           selected={location.pathname === item.path}

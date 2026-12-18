@@ -23,6 +23,7 @@ interface ViewTicketDialogProps {
   onClose: () => void;
   onViewHistory: () => void;
   onEdit: () => void;
+  canEdit?: boolean;
 }
 
 const ViewTicketDialog = ({
@@ -31,6 +32,7 @@ const ViewTicketDialog = ({
   onClose,
   onViewHistory,
   onEdit,
+  canEdit = true,
 }: ViewTicketDialogProps) => {
   if (!ticket) return null;
 
@@ -190,13 +192,15 @@ const ViewTicketDialog = ({
             Close
           </Button>
 
-          <Button
-            variant="contained"
-            startIcon={<EditIcon />}
-            onClick={onEdit}
-          >
-            Edit
-          </Button>
+          {canEdit && (
+            <Button
+              variant="contained"
+              startIcon={<EditIcon />}
+              onClick={onEdit}
+            >
+              Edit
+            </Button>
+          )}
         </Box>
       </DialogActions>
     </Dialog>

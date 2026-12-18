@@ -19,11 +19,16 @@ export interface DashboardFilterValues {
 interface DashboardFiltersProps {
   filters: DashboardFilterValues;
   onChange: (filters: DashboardFilterValues) => void;
+  clients: {
+    id: number;
+    clientName: string;
+  }[];
 }
 
 const DashboardFilters = ({
   filters,
   onChange,
+  clients,
 }: DashboardFiltersProps) => {
   const handleChange = (
     field: keyof DashboardFilterValues,
@@ -80,9 +85,11 @@ const DashboardFilters = ({
             }
           >
             <MenuItem value="all">All Clients</MenuItem>
-            <MenuItem value="abc">ABC Pvt Ltd</MenuItem>
-            <MenuItem value="xyz">XYZ Ltd</MenuItem>
-            <MenuItem value="pqr">PQR Solutions</MenuItem>
+            {clients.map((client) => (
+              <MenuItem key={client.id} value={client.clientName}>
+                {client.clientName}
+              </MenuItem>
+            ))}
           </Select>
         </FormControl>
 

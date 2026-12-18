@@ -1,6 +1,7 @@
 
 import {
   createContext,
+  useEffect,
   useContext,
   useState,
   type ReactNode,
@@ -10,10 +11,18 @@ import {
   dashboardClients as initialClients,
   dashboardAssets as initialAssets,
   dashboardEmployees as initialEmployees,
+  dashboardSoftware as initialSoftware,
   type DashboardClient,
   type DashboardAsset,
   type DashboardEmployee,
+  type DashboardSoftware,
 } from "../data/dashboardData";
+import {
+  hasPermissionForRole,
+  isAppRole,
+  type AppRole,
+  type Permission,
+} from "../auth/rbac";
 
 // Ticket Interface
 export interface DashboardTicket {
@@ -58,6 +67,10 @@ export interface AssetHistoryEntry {
 
 // Context Interface
 interface AppContextType {
+  currentRole: AppRole;
+  setCurrentRole: (role: AppRole) => void;
+  can: (permission: Permission) => boolean;
+
   // Client Data
   dashboardClients: DashboardClient[];
   addClient: (client: Omit<DashboardClient, "id">) => void;
@@ -74,6 +87,11 @@ interface AppContextType {
   addEmployee: (employee: Omit<DashboardEmployee, "id">) => void;
   nextEmployeeId: number;
   nextEmployeeCode: string;
+
+  // Software Data
+  dashboardSoftware: DashboardSoftware[];
+  addSoftware: (software: Omit<DashboardSoftware, "id">) => void;
+  nextSoftwareId: number;
 
   // Asset Data
   dashboardAssets: DashboardAsset[];
@@ -207,6 +225,15 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 // Context Provider
 export const AppProvider = ({ children }: { children: ReactNode }) => {
+  const [currentRole, setCurrentRole] = useState<AppRole>(() => {
+    const savedRole = window.localStorage.getItem("inventory-demo-role");
+    return isAppRole(savedRole) ? savedRole : "Admin";
+  });
+
+  useEffect(() => {
+    window.localStorage.setItem("inventory-demo-role", currentRole);
+  }, [currentRole]);
+
   const [dashboardTickets, setDashboardTickets] =
     useState<DashboardTicket[]>(initialTickets);
     // Shared Asset Data
@@ -231,6 +258,30 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     // Shared Employee Data
     const [dashboardEmployees, setDashboardEmployees] =
       useState<DashboardEmployee[]>(initialEmployees);
+
+    // Shared Software Data
+    const [dashboardSoftware, setDashboardSoftware] =
+      useState<DashboardSoftware[]>(initialSoftware);
+
+    // Generate Next Software ID
+    const nextSoftwareId =
+      Math.max(0, ...dashboardSoftware.map((software) => software.id)) + 1;
+
+    // Add Software
+    const addSoftware = (newSoftware: Omit<DashboardSoftware, "id">) => {
+      setDashboardSoftware((previousSoftware) => {
+        const nextId =
+          Math.max(0, ...previousSoftware.map((software) => software.id)) + 1;
+
+        return [
+          ...previousSoftware,
+          {
+            ...newSoftware,
+            id: nextId,
+          },
+        ];
+      });
+    };
 
     // Generate Next Employee ID and Code
     const nextEmployeeId =
@@ -534,6 +585,10 @@ const updateTicket = (
   return (
     <AppContext.Provider
       value={{
+        currentRole,
+        setCurrentRole,
+        can: (permission) => hasPermissionForRole(currentRole, permission),
+
         // Asset Data
         dashboardAssets,
         addAsset,
@@ -555,6 +610,11 @@ const updateTicket = (
         addEmployee,
         nextEmployeeId,
         nextEmployeeCode,
+
+        // Software Data
+        dashboardSoftware,
+        addSoftware,
+        nextSoftwareId,
 
         // Ticket Data
         dashboardTickets,

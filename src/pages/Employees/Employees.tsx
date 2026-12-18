@@ -26,6 +26,7 @@ const Employees = () => {
     addEmployee,
     nextEmployeeCode,
     nextEmployeeId,
+    can,
   } = useAppContext();
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -106,14 +107,16 @@ const Employees = () => {
             Manage and monitor employees across your organization.
           </Typography>
         </Box>
-        <Button
-          variant="contained"
-          startIcon={<PersonAddAlt1Icon />}
-          onClick={() => setIsAddDialogOpen(true)}
-          sx={{ whiteSpace: "nowrap" }}
-        >
-          Add Employee
-        </Button>
+        {can("employees:manage") && (
+          <Button
+            variant="contained"
+            startIcon={<PersonAddAlt1Icon />}
+            onClick={() => setIsAddDialogOpen(true)}
+            sx={{ whiteSpace: "nowrap" }}
+          >
+            Add Employee
+          </Button>
+        )}
       </Box>
 
       <Paper
@@ -283,13 +286,15 @@ const Employees = () => {
         </TableContainer>
       </Paper>
 
-      <AddEmployeeDialog
-        open={isAddDialogOpen}
-        onClose={() => setIsAddDialogOpen(false)}
-        onSave={handleAddEmployee}
-        nextEmployeeCode={nextEmployeeCode}
-        nextEmployeeId={nextEmployeeId}
-      />
+      {can("employees:manage") && (
+        <AddEmployeeDialog
+          open={isAddDialogOpen}
+          onClose={() => setIsAddDialogOpen(false)}
+          onSave={handleAddEmployee}
+          nextEmployeeCode={nextEmployeeCode}
+          nextEmployeeId={nextEmployeeId}
+        />
+      )}
     </Box>
   );
 };
